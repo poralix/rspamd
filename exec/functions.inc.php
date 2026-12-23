@@ -131,6 +131,8 @@ function filterContent($str)
         '"checkv2"',
         'rspamd.query("plugins/',
         'common.query("plugins/',
+        'probeNeighbour(neighbour, "plugins/',
+        '"img/icons.svg"',
     );
     $replace = array(
         'url: "'.PLUGIN_BASE_URL .'"',
@@ -155,20 +157,22 @@ function filterContent($str)
         '"stat.raw"',
         '"'. PLUGIN_BASE_URL .'neighbours.raw"',
         '\"savemap.raw?map="+item.map+"\"',
-        '"savemap.raw?map="+$("#editor").data("id")',
+        '"savemap.raw?map="+document.getElementById("editor").dataset.id',
         '$("#modalBody form").html("");$("#modalDialog").modal("hide");',
         '"savesymbols.raw"',
         'url = "learnham.raw";',
         'url = "learnspam.raw";',
         'url = "fuzzyadd.raw?flag="+$("#fuzzyFlagText").val()+"&weight="+$("#fuzzyWeightText").val();',
         'url = "checkv2.raw";',
-        'uploadText(data, source+"?flag="+$("#fuzzyFlagText").val()+"&weight="+$("#fuzzyWeightText").val(), headers);',
+        'uploadText(data, source+"?flag="+document.getElementById("fuzzyFlagText").value+"&weight="+document.getElementById("fuzzyWeightText").value, headers);',
         'data-upload="learnham.raw"',
         'data-upload="learnspam.raw"',
         'data-upload="fuzzyadd.raw"',
         '"checkv2.raw"',
         'rspamd.query("plugins.raw?r=',
         'common.query("plugins.raw?r=',
+        'probeNeighbour(neighbour, "plugins.raw?r=',
+        '"' .    PLUGIN_IMG_URL  . '?r=icons.svg"',
     );
     $str=str_replace($search, $replace, $str);
     return $str;
